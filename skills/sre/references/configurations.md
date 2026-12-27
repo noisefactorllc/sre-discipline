@@ -42,14 +42,14 @@ The lint should mirror the image's startup checks. Every required field the imag
 
 ### Per-server layout differences
 
-Different servers may put configs at different paths (`/home/deploy/sites/<site>/config/` vs `/home/<user>/<service>/config/`, etc.). A naive deploy script that hardcodes a single base path can't deploy to all of them.
+Different servers may put configs at different paths (`/srv/sites/<site>/config/` vs `/home/<user>/<service>/config/`, etc.). A naive deploy script that hardcodes a single base path can't deploy to all of them.
 
 Make the base path per-server in the deploy script:
 
 ```bash
 declare -A REMOTE_BASES=(
-    [server-a]="/home/deploy/sites"
-    [server-b]="/home/deploy/sites"
+    [server-a]="/srv/sites"
+    [server-b]="/srv/sites"
     [server-c]="/home/<user>"
 )
 ```
